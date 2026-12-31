@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;500;700&family=Caveat:wght@400;500;600&display=swap');
 :root {
   color-scheme: dark;
   --night: #101124;
@@ -637,4 +638,26 @@ h1 em {
   .polaroid-frame img { max-height: 390px; }
   .memory-photo figcaption { padding: 11px 7px 13px; font-size: 11px; }
   .love-postscript { padding: 11px 12px; font-size: 12px !important; }
+}
+/* Romantic typography */
+
+body {
+    font-family: 'Lato', sans-serif;
+}
+
+/* Main headings */
+h1, h2, .letter-title {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Letter paragraphs */
+.letter-note p {
+    font-family: 'Lato', sans-serif;
+    line-height: 1.9;
+}
+
+/* Personal handwritten touches */
+.signature,
+.ps-note {
+    font-family: 'Caveat', cursive;
 }
