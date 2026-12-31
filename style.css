@@ -383,3 +383,107 @@ h1 em { color: var(--gold-bright); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Mobile-first refinements: keep the full greeting comfortably inside phone screens. */
+.page-shell {
+  width: min(100% - 32px, 920px);
+}
+.hero {
+  padding-top: clamp(34px, 6vh, 66px);
+}
+h1 {
+  width: 100%;
+  max-width: 760px;
+  padding-inline: 4px;
+  font-size: clamp(34px, 8.2vw, 66px);
+  overflow-wrap: normal;
+}
+h1 em { display: inline-block; }
+.intro-copy {
+  max-width: 34ch;
+  padding-inline: 8px;
+}
+.envelope-stage { margin-top: clamp(30px, 5vh, 48px); }
+.envelope-button { width: min(76vw, 340px); }
+.letter-note { width: min(100%, 540px); }
+
+@media (max-width: 600px) {
+  .page-shell {
+    width: min(100% - 30px, 440px);
+    min-height: 100svh;
+  }
+  .topbar {
+    padding-top: max(17px, env(safe-area-inset-top));
+    gap: 8px;
+  }
+  .wordmark {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: .13em;
+    white-space: nowrap;
+  }
+  .wordmark-mark { font-size: 15px; }
+  .music-button {
+    min-height: 36px;
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .hero { padding-top: clamp(36px, 6vh, 54px); padding-bottom: 24px; }
+  .eyebrow { gap: 8px; font-size: 8px; letter-spacing: .2em; }
+  .eyebrow span { width: 15px; }
+  h1 {
+    margin-top: 17px;
+    font-size: clamp(32px, 9.1vw, 42px);
+    line-height: 1.13;
+    letter-spacing: -.05em;
+  }
+  h1 em { max-width: 100%; }
+  .intro-copy {
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .desktop-break { display: none; }
+  .envelope-stage { margin-top: 31px; }
+  .envelope-button { width: min(72vw, 292px); gap: 13px; }
+  .wax-seal { width: 40px; height: 40px; font-size: 18px; }
+  .tap-hint { margin-top: 15px; font-size: 10px; }
+  .page-shell.is-open .envelope {
+    transform: translateY(-1px) scale(.72);
+    margin-bottom: -48px;
+  }
+  .letter-note {
+    margin-top: 2px;
+    border-radius: 9px;
+  }
+  .note-topline { padding: 19px 19px 13px; font-size: 7px; letter-spacing: .16em; }
+  .note-stamp { font-size: 7px; }
+  .note-content { padding: 23px 22px 25px; }
+  .salutation { font-size: 17px; }
+  .note-content h2 { font-size: clamp(27px, 7.5vw, 34px); margin-bottom: 17px; }
+  .note-content > p:not(.salutation) { font-size: 12px; line-height: 1.8; }
+  .note-signoff { margin-top: 21px; }
+  .note-bottom { padding: 12px 19px 14px; font-size: 7px; }
+  .music-hint { margin-top: 20px; font-size: 9px; }
+  .footer { padding-top: 24px; font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+  .page-shell { width: calc(100% - 24px); }
+  .wordmark { font-size: 7px; letter-spacing: .1em; }
+  .music-button { padding-inline: 9px; }
+  h1 { font-size: 31px; }
+  .envelope-button { width: min(74vw, 260px); }
+  .note-content { padding-inline: 19px; }
+}
+
+.page-shell.is-closing .envelope-flap { transform: rotateX(0deg); z-index: 4; }
+.page-shell.is-closing .letter-peek { transform: translateY(0); }
+.page-shell.is-closing .wax-seal { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.page-shell.is-closing .envelope { transform: translateY(0) scale(1); margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-note, .envelope, .envelope-flap, .letter-peek { transition-duration: .01ms !important; }
+}

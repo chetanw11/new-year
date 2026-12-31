@@ -20,22 +20,54 @@
   let musicTimer = null;
   let musicStep = 0;
 
-  openButton.addEventListener('click', () => {
-    if (isOpened) return;
+  let openTransition = null;
+
+  async function openEnvelope() {
     isOpened = true;
     pageShell.classList.add('is-opening');
+    pageShell.classList.remove('is-closing');
     openButton.setAttribute('aria-expanded', 'true');
-    openButton.setAttribute('aria-label', 'Your New Year envelope is open');
+    openButton.setAttribute('aria-label', 'Close your New Year envelope');
+    if (tapHint) tapHint.textContent = 'Tap the envelope again to close your note';
 
-    window.setTimeout(() => {
+    // The envelope tap is a real user gesture, so mobile browsers permit audio here.
+    await startMusic();
+
+    window.clearTimeout(openTransition);
+    openTransition = window.setTimeout(() => {
+      if (!isOpened) return;
       letterNote.hidden = false;
       letterNote.setAttribute('aria-hidden', 'false');
       requestAnimationFrame(() => {
+        if (!isOpened) return;
         letterNote.classList.add('visible');
         pageShell.classList.add('is-open');
       });
-      if (tapHint) tapHint.textContent = 'A little wish, from me to you';
     }, 590);
+  }
+
+  async function closeEnvelope() {
+    isOpened = false;
+    window.clearTimeout(openTransition);
+    pageShell.classList.remove('is-opening', 'is-open');
+    pageShell.classList.add('is-closing');
+    letterNote.classList.remove('visible');
+    letterNote.setAttribute('aria-hidden', 'true');
+    openButton.setAttribute('aria-expanded', 'false');
+    openButton.setAttribute('aria-label', 'Open your New Year envelope');
+    if (tapHint) tapHint.textContent = 'Tap the envelope to open your note';
+    await stopMusic();
+    window.setTimeout(() => {
+      if (!isOpened) {
+        letterNote.hidden = true;
+        pageShell.classList.remove('is-closing');
+      }
+    }, 520);
+  }
+
+  openButton.addEventListener('click', () => {
+    if (isOpened) closeEnvelope();
+    else openEnvelope();
   });
 
   const melody = [
@@ -90,6 +122,17 @@
       return;
     }
     try {
+      if (audioContext && audioContext.state !== 'closed') {
+        await audioContext.resume();
+        if (musicTimer === null) {
+          playStep();
+          musicTimer = window.setInterval(playStep, stepMs);
+        }
+        musicButton.setAttribute('aria-pressed', 'true');
+        musicButton.setAttribute('aria-label', 'Pause the New Year music');
+        musicLabel.textContent = 'Music on';
+        return;
+      }
       audioContext = new AudioContextClass();
       await audioContext.resume();
       masterGain = audioContext.createGain();
