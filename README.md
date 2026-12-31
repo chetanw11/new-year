@@ -27,3 +27,9 @@ The page uses `assets/love-melody.wav` with an HTML audio element.
 Mobile browsers require a user tap before sound can play; opening the envelope
 provides that tap. Music starts on open, stops on close, and the music button
 can pause/resume it. Upload the complete `assets` folder.
+
+
+### Latest fix
+Removed the extra decorative headings and helper text requested. Fixed a duplicate
+JavaScript variable declaration that caused a syntax error and stopped the envelope
+open/close interaction from running.

@@ -19,8 +19,6 @@
   let musicPlaying = false;
   let openTransition = null;
 
-  let openTransition = null;
-
   async function openEnvelope() {
     isOpened = true;
     pageShell.classList.add('is-opening');
