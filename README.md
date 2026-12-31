@@ -13,10 +13,6 @@ A mobile-first New Year greeting page for GitHub Pages. Tap the envelope to open
 
 The Open Graph and Twitter card metadata point to the dedicated 1200×630 image at `https://chetanw11.github.io/new-year/assets/og-image.png`. WhatsApp can cache old previews; add `?v=2` to the shared link if it continues to show an old preview.
 
-## Personalised links
-
-Append `?to=Ananya` (or another name) to the site URL. Example: `https://chetanw11.github.io/new-year/?to=Ananya`.
-
 ## Music and mobile autoplay
 
 Mobile browsers generally block audio until a visitor interacts with the page. The envelope-opening tap is the required user gesture, so the melody starts from that tap. Closing the envelope stops it. No external audio file or copyrighted recording is used.
