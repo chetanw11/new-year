@@ -595,3 +595,46 @@ h1 em {
 .page-shell.is-opening .envelope-open-me,
 .page-shell.is-open .envelope-open-me { opacity: 0; transform: translate(-50%, 5px); }
 .page-shell.is-closing .envelope-open-me { opacity: 1; transform: translateX(-50%); }
+
+
+/* A shared memory, tucked into the letter like a keepsake. */
+.memory-photo {
+  position: relative;
+  width: min(100%, 360px);
+  margin: 25px auto 27px;
+  padding: 11px 11px 0;
+  background: linear-gradient(145deg, #fffefa, #f7eee9);
+  border: 1px solid rgba(164, 111, 111, .18);
+  border-radius: 5px;
+  box-shadow: 0 13px 30px rgba(83, 48, 62, .16), 0 2px 5px rgba(83, 48, 62, .08);
+  transform: rotate(-1.25deg);
+}
+.memory-photo::before, .memory-photo::after {
+  content: "✦"; position: absolute; z-index: 2; color: #c17d83; font-size: 17px;
+}
+.memory-photo::before { top: -13px; right: 17px; transform: rotate(12deg); }
+.memory-photo::after { left: -12px; bottom: 48px; font-size: 13px; }
+.polaroid-frame { position: relative; overflow: hidden; background: #eadbd5; border-radius: 2px; }
+.polaroid-frame img { display: block; width: 100%; height: auto; max-height: 470px; object-fit: cover; object-position: center 42%; }
+.photo-heart {
+  position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%; color: #fff5ef;
+  background: rgba(105, 55, 77, .78); border: 1px solid rgba(255,255,255,.65);
+  font-family: var(--serif); font-size: 22px; box-shadow: 0 3px 12px rgba(55,20,40,.2);
+}
+.memory-photo figcaption { padding: 13px 8px 15px; color: #987276; text-align: center;
+  font-family: var(--serif); font-size: 12px; font-style: italic; line-height: 1.55; }
+.memory-photo figcaption span { color: #c17d83; font-style: normal; }
+.love-postscript {
+  margin: 22px 0 0 !important; padding: 13px 15px;
+  border-left: 2px solid rgba(193,125,131,.58); border-radius: 0 7px 7px 0;
+  background: rgba(193,125,131,.075); color: #946d73 !important;
+  font-family: var(--serif); font-size: 13px !important; font-style: italic; line-height: 1.65 !important;
+}
+.love-postscript span { color: #b46d78; font-weight: 700; font-style: normal; }
+@media (max-width: 600px) {
+  .memory-photo { width: min(100%, 300px); margin: 22px auto 25px; padding: 8px 8px 0; }
+  .polaroid-frame img { max-height: 390px; }
+  .memory-photo figcaption { padding: 11px 7px 13px; font-size: 11px; }
+  .love-postscript { padding: 11px 12px; font-size: 12px !important; }
+}

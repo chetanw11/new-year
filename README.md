@@ -33,3 +33,7 @@ can pause/resume it. Upload the complete `assets` folder.
 Removed the extra decorative headings and helper text requested. Fixed a duplicate
 JavaScript variable declaration that caused a syntax error and stopped the envelope
 open/close interaction from running.
+
+
+### Couple photo update
+Added a private couple photograph inside the opened letter in a blush Polaroid-style frame, with a personal caption and a short P.S. The WhatsApp/Open Graph preview image remains the existing envelope artwork and does not use the couple photo.
