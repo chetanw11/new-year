@@ -15,7 +15,7 @@ The Open Graph and Twitter card metadata point to the dedicated 1200×630 image 
 
 ## Personalised links
 
-Append `?to=Gautmee` (or another name) to the site URL. Example: `https://chetanw11.github.io/new-year/?to=Gautmee`.
+Append `?to=Ananya` (or another name) to the site URL. Example: `https://chetanw11.github.io/new-year/?to=Ananya`.
 
 ## Music and mobile autoplay
 

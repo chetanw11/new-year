@@ -487,3 +487,71 @@ h1 em { display: inline-block; }
 @media (prefers-reduced-motion: reduce) {
   .letter-note, .envelope, .envelope-flap, .letter-peek { transition-duration: .01ms !important; }
 }
+
+
+/* Romantic edition: midnight plum, rose-gold and soft blush. */
+:root {
+  --night: #21101f; --night-soft: #351a30; --gold: #e8b9a9;
+  --gold-bright: #ffe0d2; --cream: #fff8f4; --plum: #573449;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(143,69,102,.30), transparent 44%),
+    radial-gradient(ellipse at 12% 88%, rgba(104,48,78,.30), transparent 42%),
+    radial-gradient(ellipse at 90% 12%, rgba(198,133,129,.12), transparent 32%),
+    linear-gradient(155deg,#1b1020 0%,#2b1428 48%,#17101f 100%);
+}
+.star-field { color: #ffd9cc; }
+.star { text-shadow: 0 0 14px rgba(255,190,177,.5); }
+.wordmark { color: rgba(255,244,240,.82); }
+.wordmark-mark,.music-symbol { color: #f2b9ad; }
+.music-button { border-color: rgba(242,185,173,.42); background: rgba(255,235,228,.055); color: #ffe8df; }
+.music-button:hover { background: rgba(242,185,173,.14); border-color: #f2b9ad; }
+.music-button[aria-pressed="true"] { background: rgba(242,185,173,.19); border-color: #f2b9ad; }
+.eyebrow { color: #f3c3b4; }
+.eyebrow span { background: rgba(243,195,180,.7); }
+h1 em {
+  background: linear-gradient(100deg,#ffe4d8,#e9b2ae 48%,#f7d5b6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.intro-copy { color: rgba(255,231,228,.75); }
+.envelope-halo { background: rgba(223,143,144,.20); filter: blur(48px); }
+.envelope { filter: drop-shadow(0 27px 30px rgba(10,2,12,.38)); }
+.envelope-back { background: linear-gradient(145deg,#e9b6a6,#c17e83 54%,#8f5368); }
+.envelope-front { background: linear-gradient(140deg,#f4c9b4 0%,#dc9e94 48%,#b9787d 100%); }
+.envelope-fold-left { background: linear-gradient(135deg,#b8757e,#e8b7a5); }
+.envelope-fold-right { background: linear-gradient(225deg,#a96778,#e4b09e); }
+.envelope-flap { background: linear-gradient(155deg,#ffdfc9 0%,#d99b91 80%); }
+.wax-seal { background: radial-gradient(circle at 35% 28%,#a94f68,#642c4b 75%); }
+.envelope-stamp { color: rgba(101,48,61,.78); }
+.open-label { color: #ffe0d2; }
+.tap-hint { color: rgba(255,224,218,.66); }
+.hint-dot { background: #f2b9ad; box-shadow: 0 0 12px rgba(242,185,173,.8); }
+.letter-note {
+  background:
+    radial-gradient(circle at 100% 0%,rgba(239,190,177,.48),transparent 34%),
+    radial-gradient(circle at 0% 100%,rgba(222,177,176,.22),transparent 30%),
+    linear-gradient(145deg,#fffaf6,#f9eae4 58%,#f2dfd8);
+  border-color: rgba(255,229,219,.9);
+  box-shadow: 0 28px 90px rgba(0,0,0,.38),0 3px 10px rgba(0,0,0,.12),inset 0 0 0 7px rgba(255,255,255,.30);
+}
+.letter-note::before,.letter-note::after { color: rgba(177,105,111,.52); }
+.note-topline,.note-bottom { color: #a36e70; border-color: rgba(163,110,112,.20); }
+.salutation { color: #936b6b; }
+.note-content h2 { color: #623d54; }
+.note-content h2 span { color: #b46d78; white-space: normal; }
+.note-content > p:not(.salutation) { color: #705b62; }
+.note-signoff { color: #967477; }
+.note-signoff strong { color: #653d57; }
+.signature-star,.note-bottom span:nth-child(2) { color: #c17d83; }
+.music-hint { color: rgba(255,224,218,.58); }
+.music-hint span,.footer-sparkle { color: #f2b9ad; }
+.footer { color: rgba(255,224,218,.58); }
+@media (max-width:600px) {
+  .hero { padding-top: clamp(31px,5vh,48px); }
+  h1 { font-size: clamp(31px,8.7vw,40px); }
+  h1 em { max-width: 16ch; }
+  .envelope-button { width: min(70vw,280px); }
+  .letter-note { margin-top: 8px; }
+  .note-content h2 { font-size: clamp(27px,7.2vw,33px); }
+}
