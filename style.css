@@ -565,3 +565,33 @@ h1 em {
   .hero { padding-top: clamp(58px, 11vh, 105px); }
   .envelope-stage { margin-top: clamp(45px, 8vh, 76px); }
 }
+
+/* A clear tap target printed directly on the envelope. */
+.envelope-open-me {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 239, 230, .78);
+  border-radius: 999px;
+  background: rgba(93, 43, 65, .78);
+  color: #fff4ed;
+  font-family: var(--sans);
+  font-size: clamp(9px, 2.4vw, 11px);
+  font-weight: 700;
+  letter-spacing: .2em;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(58, 19, 40, .2);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.envelope-open-me span { font-size: 13px; }
+.page-shell.is-opening .envelope-open-me,
+.page-shell.is-open .envelope-open-me { opacity: 0; transform: translate(-50%, 5px); }
+.page-shell.is-closing .envelope-open-me { opacity: 1; transform: translateX(-50%); }
