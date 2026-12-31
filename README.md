@@ -20,3 +20,10 @@ Append `?to=Ananya` (or another name) to the site URL. Example: `https://chetanw
 ## Music and mobile autoplay
 
 Mobile browsers generally block audio until a visitor interacts with the page. The envelope-opening tap is the required user gesture, so the melody starts from that tap. Closing the envelope stops it. No external audio file or copyrighted recording is used.
+
+
+### Mobile music
+The page uses `assets/love-melody.wav` with an HTML audio element.
+Mobile browsers require a user tap before sound can play; opening the envelope
+provides that tap. Music starts on open, stops on close, and the music button
+can pause/resume it. Upload the complete `assets` folder.
